@@ -123,7 +123,7 @@ const RAW_SERVICES = [
 		num: "04",
 		slug: "google-business-profile",
 		category: "Local Visibility",
-		title: " Business Profile Setup and Optimisation",
+		title: " Business Profile and Optimization",
 		shortDesc:
 			"Appear on Google Search and Maps when nearby customers search for what you do.",
 		headline: "When nearby customers search, they should find you first.",
@@ -149,7 +149,7 @@ const RAW_SERVICES = [
 		relatedDemoIndex: 2,
 		faqs: [
 			{
-				q: "I already have a Google profile. Is optimisation still useful?",
+				q: "I already have a Google profile. Is optimization still useful?",
 				a: "Yes - most profiles are missing categories, services, photos and updates that decide who appears first. We audit yours free and show you what is missing.",
 			},
 			{
@@ -179,7 +179,7 @@ const RAW_SERVICES = [
 			"Posts, carousels and reels - designed and captioned for your business",
 			"Hashtags and location tags chosen for your city and category",
 			"Festival, offer and announcement creatives",
-			"Profile optimisation - bio, highlights, pinned posts",
+			"Profile optimization - bio, highlights, pinned posts",
 			"Comment and message guidance, with reply templates for common questions",
 			"Monthly report: reach, followers, best posts and what we will do next",
 		],
@@ -223,7 +223,7 @@ const RAW_SERVICES = [
 			"Lead generation - enquiry forms for services, courses, bookings and consultations",
 			"Retargeting - re-show your business to people who visited your page or website",
 			"Offer and festival campaigns - launches, sales and seasonal pushes",
-			"Audience and location targeting, ad copy and creative design, campaign setup and tracking, weekly optimisation, and a monthly report in simple language - spend, reach, enquiries and cost per enquiry",
+			"Audience and location targeting, ad copy and creative design, campaign setup and tracking, weekly optimization, and a monthly report in simple language - spend, reach, enquiries and cost per enquiry",
 		],
 		whoItIsFor:
 			"Businesses wanting targeted local reach, WhatsApp enquiries, store visits, bookings, or online sales on Facebook and Instagram.",
@@ -282,7 +282,7 @@ const RAW_SERVICES = [
 		num: "08",
 		slug: "seo",
 		category: "Search & AI",
-		title: "SEO - Search Engine Optimisation",
+		title: "SEO - Search Engine Optimization",
 		shortDesc:
 			"Rank higher on Google over time and get enquiries without paying for every click.",
 		headline:
@@ -325,13 +325,13 @@ const RAW_SERVICES = [
 		num: "09",
 		slug: "geo",
 		category: "Search & AI",
-		title: "GEO - AI Search Optimisation",
+		title: "GEO - AI Search Optimiztion",
 		shortDesc:
 			"Get your business named and recommended when customers ask ChatGPT, Gemini and other AI tools.",
 		headline:
 			"When customers ask AI for a recommendation, your business should be the answer.",
 		intro:
-			'More customers now ask ChatGPT, Gemini, Perplexity and Google AI Overviews questions like "best restaurant near me" or "who makes websites for small businesses here?" GEO - Generative Engine Optimisation - structures your online presence so AI tools can find, understand, trust and recommend your business.',
+			'More customers now ask ChatGPT, Gemini, Perplexity and Google AI Overviews questions like "best restaurant near me" or "who makes websites for small businesses here?" GEO - Generative Engine Optimization - structures your online presence so AI tools can find, understand, trust and recommend your business.',
 		problems: [
 			"Customers ask AI assistants for local recommendations and your business is never named.",
 			"Inconsistent business details across directories confuse AI search models.",
@@ -418,7 +418,7 @@ const RAW_SERVICES = [
 		],
 		included: [
 			"Business website (custom mobile-first design and development)",
-			"Business Profile setup and optimisation",
+			"Business Profile setup and optimization",
 			"Instagram and Facebook pages - created or cleaned up, with bio, profile and highlights",
 			"WhatsApp Business profile with catalogue, greeting and quick replies",
 			"Logo and basic brand kit if you do not have one",

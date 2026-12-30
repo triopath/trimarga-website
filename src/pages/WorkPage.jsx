@@ -755,7 +755,7 @@ export default function WorkPage() {
 	return (
 		<div className="tw-work">
 			<div className="tw-shell">
-				<header className="tw-intro">
+				<header className="tw-intro pt-15">
 					<div>
 						<div className="tw-label">
 							<span />

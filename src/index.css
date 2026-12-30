@@ -3130,3 +3130,187 @@ dialog.tm-contact::backdrop {
     transition: none;
   }
 }
+
+.tm-services-content {
+  padding-top: clamp(160px, 12vw, 210px);
+  padding-bottom: clamp(90px, 8vw, 140px);
+}
+
+
+
+/* =========================================
+   TRIMARGA — SERVICES HERO ANIMATIONS
+========================================= */
+
+/* Background image cinematic movement */
+
+.tm-hero-image {
+  transform-origin: 80% 55%;
+  animation: tmHeroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes tmHeroZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* Golden ambient lighting */
+
+.tm-hero-glow {
+  animation: tmHeroGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes tmHeroGlow {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(-35px, 15px, 0);
+  }
+}
+
+/* =========================================
+   TEXTURED SMOKE EFFECT
+========================================= */
+
+.tm-smoke-texture {
+  transform-origin: center bottom;
+  animation: tmSmokeDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes tmSmokeDrift {
+  0% {
+    transform: translate3d(-4%, 5%, 0) scale(1.12);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translate3d(1%, -3%, 0) scale(1.18);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(5%, 2%, 0) scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+/* Left dark mist */
+
+.tm-mist-left {
+  animation: tmMistLeft 13s ease-in-out infinite alternate;
+}
+
+@keyframes tmMistLeft {
+  from {
+    transform: translate3d(-5%, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(8%, -12%, 0) scale(1.15);
+  }
+}
+
+/* Right dark mist */
+
+.tm-mist-right {
+  animation: tmMistRight 17s ease-in-out infinite alternate;
+}
+
+@keyframes tmMistRight {
+  from {
+    transform: translate3d(5%, 5%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(-8%, -10%, 0) scale(1.12);
+  }
+}
+
+/* =========================================
+   HERO TEXT ENTRANCE
+========================================= */
+
+.tm-hero-reveal {
+  animation: tmHeroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tm-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.tm-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.tm-delay-3 {
+  animation-delay: 0.3s;
+}
+
+@keyframes tmHeroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tm-hero-image,
+  .tm-hero-glow,
+  .tm-smoke-texture,
+  .tm-mist-left,
+  .tm-mist-right,
+  .tm-hero-reveal {
+    animation: none;
+  }
+}
+
+
+
+/* SERVICES GLASS CARD — FLOATING ANIMATION */
+
+.tm-services-float {
+	animation: servicesFloat 2.5s ease-in-out infinite;
+}
+
+.tm-services-float.reveal.revealed {
+	animation:
+		reveal-scale 0.9s cubic-bezier(0.16, 1, 0.3, 1) both,
+		servicesFloat 2.5s ease-in-out 0.9s infinite;
+}
+
+@keyframes servicesFloat {
+	0%, 100% {
+		translate: 0 0;
+	}
+
+	50% {
+		translate: 0 -12px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tm-services-float,
+	.tm-services-float.reveal.revealed {
+		animation: none;
+		opacity: 1;
+	}
+}
