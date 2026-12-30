@@ -1,129 +1,145 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { SERVICES_LIST } from '../data/servicesData';
-import { groupByPath, pathStyle } from '../data/paths';
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { SERVICES_LIST } from "../data/servicesData";
+import { groupByPath } from "../data/paths";
 
-/**
- * The eleven services, grouped into the three paths rather than listed flat.
- *
- * A single grid of eleven identical cards hides the proposition; three named
- * bands make the structure of the offer readable at a glance, and give the
- * path colours something to belong to.
- */
+function CornerWave() {
+	return (
+		<div aria-hidden="true" className="tm-liquid-background">
+			<svg
+				className="tm-liquid-wave tm-liquid-wave-back"
+				viewBox="0 0 500 500"
+				preserveAspectRatio="none"
+			>
+				<path
+					fill="currentColor"
+					d="M0 0 C20 65 5 100 8 145 C12 210 55 260 125 275 C180 287 225 265 280 292 C350 325 420 420 500 500 L500 0 Z"
+				/>
+			</svg>
+			<svg
+				className="tm-liquid-wave tm-liquid-wave-front"
+				viewBox="0 0 500 500"
+				preserveAspectRatio="none"
+			>
+				<path
+					fill="currentColor"
+					d="M0 0 C25 65 8 105 10 155 C14 225 62 264 130 274 C195 284 228 262 286 292 C355 330 430 425 500 500 L500 0 Z"
+				/>
+			</svg>
+		</div>
+	);
+}
+
 export default function ServicePathGroups({
-  headingLevel: Heading = 'h3',
-  cardHeadingLevel: CardHeading = 'h4',
-  showConsultation = true,
-  ctaLabel = 'Explore service'
+	headingLevel: Heading = "h3",
+	cardHeadingLevel: CardHeading = "h4",
+	showConsultation = true,
+	ctaLabel = "Explore service",
 }) {
-  const groups = groupByPath(SERVICES_LIST);
+	const groups = groupByPath(SERVICES_LIST);
 
-  return (
-    <div className="space-y-16">
-      {groups.map(({ path, services }) => (
-        <section key={path.key} aria-labelledby={`path-${path.key}`}>
+	return (
+		<div className="space-y-16">
+			{groups.map(({ path, services }) => (
+				<section
+					key={path.key}
+					aria-labelledby={`path-${path.key}`}
+					style={{ "--card-hue": path.hue, "--card-rgb": path.rgb }}
+				>
+					<div
+						className="path-band flex flex-wrap items-baseline gap-x-6 gap-y-3 pb-5"
+						data-reveal
+					>
+						<span
+							className="font-display text-[clamp(2.2rem,5vw,3.2rem)] font-semibold leading-none"
+							style={{ color: path.hue }}
+						>
+							{path.num}
+						</span>
+						<div className="min-w-[min(14rem,100%)] flex-1">
+							<Heading
+								id={`path-${path.key}`}
+								className="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold leading-tight text-white"
+							>
+								{path.label}
+							</Heading>
+							<p className="mt-2 max-w-xl text-sm leading-relaxed text-white/60">
+								{path.promise}
+							</p>
+						</div>
+						<span className="font-mono text-xs uppercase tracking-[0.16em] text-white/60">
+							{String(services.length).padStart(2, "0")}{" "}
+							{services.length === 1 ? "service" : "services"}
+						</span>
+					</div>
 
-          {/* Band header — the rule draws itself in under the title */}
-          <div
-            className="path-band flex flex-wrap items-baseline gap-x-6 gap-y-3 pb-5"
-            style={{ '--card-hue': path.hue, '--card-rgb': path.rgb }}
-            data-reveal
-          >
-            <span
-              className="font-display text-[clamp(2.2rem,5vw,3.2rem)] font-semibold leading-none"
-              style={{ color: path.hue }}
-            >
-              {path.num}
-            </span>
+					<div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+						{services.map((service) => (
+							<Link
+								key={service.id}
+								to={`/services/${service.slug}`}
+								style={{ "--wave-color": path.hue }}
+								className="tm-liquid-card group relative isolate flex min-w-0 flex-col overflow-hidden rounded-xl border border-white/20 bg-[#110F0C] p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--card-hue)] sm:p-6"
+							>
+								<CornerWave />
+								<div className="relative z-10 flex flex-1 flex-col">
+									<div className="flex min-h-8 items-start pr-[30%]">
+										<span className="tm-liquid-text text-[11px] font-semibold uppercase leading-5 tracking-wider text-white/70">
+											{service.category}
+										</span>
+									</div>
+									<CardHeading className="tm-liquid-title mt-4 text-lg font-bold leading-snug text-white">
+										{service.title}
+									</CardHeading>
+									<p className="tm-liquid-description mb-6 mt-3 text-sm leading-relaxed text-white/75">
+										{service.shortDesc}
+									</p>
+									<div className="tm-liquid-list mt-auto border-t border-white/15 pt-4">
+										<span className="tm-liquid-cta flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-wider">
+											{ctaLabel}
+											<ArrowUpRight
+												aria-hidden="true"
+												className="nudge h-4 w-4 shrink-0"
+											/>
+										</span>
+									</div>
+								</div>
+								<span
+									className="tm-liquid-number absolute right-3 top-3 z-10 rounded-full border border-black/30 px-3 py-1 font-mono text-xs font-bold text-[#0A0907]"
+									style={{ backgroundColor: path.hue }}
+								>
+									{service.num}
+								</span>
+							</Link>
+						))}
+					</div>
+				</section>
+			))}
 
-            <div className="min-w-[14rem] flex-1">
-              <Heading
-                id={`path-${path.key}`}
-                className="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold leading-tight text-white"
-              >
-                {path.label}
-              </Heading>
-
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/60">
-                {path.promise}
-              </p>
-            </div>
-
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-white/35">
-              {String(services.length).padStart(2, '0')}{' '}
-              {services.length === 1 ? 'service' : 'services'}
-            </span>
-          </div>
-
-          {/* That path's services */}
-          <div className="grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <Link
-                key={service.id}
-                to={`/services/${service.slug}`}
-                className="spot card-edge group flex flex-col justify-between bg-[#0A0907] p-7 transition-colors hover:bg-[#121009]"
-                style={pathStyle(service.category)}
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span
-                      className="card-num font-mono font-bold"
-                      style={{ color: 'var(--card-hue)' }}
-                    >
-                      {service.num}
-                    </span>
-
-                    <span className="text-[10px] uppercase tracking-wider text-white/45">
-                      {service.category}
-                    </span>
-                  </div>
-
-                  <CardHeading className="mt-4 text-lg font-bold text-white transition-colors group-hover:[color:var(--card-hue)]">
-                    {service.title}
-                  </CardHeading>
-
-                  <p className="mt-3 text-sm leading-relaxed text-white/75">
-                    {service.shortDesc}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-bold uppercase tracking-wider text-white/60 group-hover:[color:var(--card-hue)]">
-                  <span>{ctaLabel}</span>
-                  <ArrowUpRight className="nudge h-4 w-4" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ))}
-
-      {showConsultation && (
-        <Link
-          to="/contact"
-          className="spot group flex flex-col justify-between gap-6 border border-[#FBAF01] bg-[#FBAF01] p-8 text-[#0A0907] transition-colors hover:bg-[#FFC73D] sm:flex-row sm:items-center"
-          data-reveal
-        >
-          <div>
-            <span className="font-mono text-xs font-extrabold uppercase tracking-widest">
-              Not sure which path you need?
-            </span>
-
-            <p className="mt-3 max-w-xl font-display text-[clamp(1.3rem,2.4vw,1.7rem)] font-semibold leading-snug">
-              Tell us about your business and budget.
-            </p>
-
-            <p className="mt-2 max-w-xl text-sm font-medium leading-relaxed text-[#0A0907]/80">
-              We will recommend the right starting step, with zero obligation.
-            </p>
-          </div>
-
-          <span className="inline-flex shrink-0 items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
-            Get a free consultation
-            <ArrowRight className="nudge h-4 w-4" />
-          </span>
-        </Link>
-      )}
-    </div>
-  );
+			{showConsultation && (
+				<Link
+					to="/contact"
+					className="spot group flex flex-col justify-between gap-6 border border-[#FBAF01] bg-[#FBAF01] p-8 text-[#0A0907] transition-colors hover:bg-[#FFC73D] sm:flex-row sm:items-center"
+					data-reveal
+				>
+					<div>
+						<span className="font-mono text-xs font-extrabold uppercase tracking-widest">
+							Not sure which path you need?
+						</span>
+						<p className="mt-3 max-w-xl font-display text-[clamp(1.3rem,2.4vw,1.7rem)] font-semibold leading-snug">
+							Tell us about your business and budget.
+						</p>
+						<p className="mt-2 max-w-xl text-sm font-medium leading-relaxed text-[#0A0907]/80">
+							We will recommend the right starting step, with zero obligation.
+						</p>
+					</div>
+					<span className="inline-flex shrink-0 items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
+						Get a free consultation
+						<ArrowRight className="nudge h-4 w-4" aria-hidden="true" />
+					</span>
+				</Link>
+			)}
+		</div>
+	);
 }

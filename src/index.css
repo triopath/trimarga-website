@@ -124,10 +124,10 @@ main section[class*="py-"] {
   padding-bottom: var(--section-spacing) !important;
 }
 
-main section > div[class*="py-20"],
-main section > div[class*="py-24"],
-main section > div[class*="py-28"],
-main section > div[class*="py-32"] {
+main section>div[class*="py-20"],
+main section>div[class*="py-24"],
+main section>div[class*="py-28"],
+main section>div[class*="py-32"] {
   padding-top: var(--section-spacing) !important;
   padding-bottom: var(--section-spacing) !important;
 }
@@ -137,7 +137,7 @@ main section.editorial-grid {
   padding-bottom: 0 !important;
 }
 
-main section.editorial-grid > div {
+main section.editorial-grid>div {
   padding-top: calc(var(--section-spacing) * .85) !important;
   padding-bottom: calc(var(--section-spacing) * 1.25) !important;
 }
@@ -255,7 +255,7 @@ main .mb-10 {
 }
 
 /* Keep content above the grid lines */
-.editorial-grid > * {
+.editorial-grid>* {
   position: relative;
   z-index: 1;
 }
@@ -373,7 +373,7 @@ main .mb-10 {
   margin-bottom: -.08em;
 }
 
-.words .w > span {
+.words .w>span {
   display: inline-block;
   transform: translateY(105%);
   animation: word-rise .95s var(--ease) both;
@@ -630,6 +630,7 @@ html:not(.js-motion) .path-band::after {
 }
 
 @media (hover: hover) {
+
   .group:hover .card-edge::after,
   .card-edge:hover::after {
     transform: scaleX(1);
@@ -701,13 +702,13 @@ html:not(.js-motion) .path-band::after {
   grid-template-rows: 1fr;
 }
 
-.faq-panel > div {
+.faq-panel>div {
   overflow: hidden;
   opacity: 0;
   transition: opacity var(--t-fast) ease;
 }
 
-.faq-panel.is-open > div {
+.faq-panel.is-open>div {
   opacity: 1;
   transition: opacity var(--t-move) ease var(--t-fast);
 }
@@ -1189,7 +1190,7 @@ select:focus-visible {
   vertical-align: top;
 }
 
-.blur-words .w > span {
+.blur-words .w>span {
   display: inline-block;
   opacity: 0;
   filter: blur(14px);
@@ -1280,7 +1281,7 @@ select:focus-visible {
     opacity: 1 !important;
   }
 
-  .words .w > span {
+  .words .w>span {
     transform: none !important;
   }
 
@@ -1292,7 +1293,7 @@ select:focus-visible {
     display: none !important;
   }
 
-  .blur-words .w > span {
+  .blur-words .w>span {
     opacity: 1 !important;
     filter: none !important;
   }
@@ -1307,5 +1308,1825 @@ select:focus-visible {
 
   .scroll-progress {
     display: none;
+  }
+}
+
+
+
+
+
+
+
+
+/* ==========================================================
+   TRIMARGA — HOMEPAGE REFINEMENTS
+   Scoped to the content below the existing hero.
+========================================================== */
+
+.tm-home {
+  --tm-home-spacing: clamp(24px, 3vw, 42px);
+}
+
+main .tm-home>.tm-home-section,
+.tm-home>.tm-home-section {
+  padding: 30px 0px;
+  /* padding-top: var(--tm-home-spacing) !important; */
+  /* padding-bottom: var(--tm-home-spacing) !important; */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+}
+
+.tm-home>.tm-home-section:last-child {
+  border-bottom: 0;
+}
+
+.tm-home .tm-kicker {
+  margin-bottom: 12px;
+  color: #fbaf01;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.tm-home .tm-home-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(24px, 3.1vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.tm-home article {
+  min-width: 0;
+}
+
+.tm-home h2,
+.tm-home h3,
+.tm-home p {
+  overflow-wrap: break-word;
+}
+
+
+/* ==========================================================
+   MOBILE HOMEPAGE
+========================================================== */
+
+@media (max-width: 639px) {
+
+  .tm-home {
+    --tm-home-spacing: 24px;
+  }
+
+  .tm-home .tm-home-title {
+    font-size: 23px;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .tm-home .tm-kicker {
+    margin-bottom: 9px;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .tm-home .tm-home-title {
+    font-size: 21px;
+  }
+
+}
+
+
+/* ==========================================================
+   CONTACT MODAL
+========================================================== */
+
+html:has(dialog.tm-contact[open]) {
+  overflow: hidden;
+}
+
+dialog.tm-contact {
+  position: fixed;
+
+  inset: 0;
+
+  width: min(96%, 1040px);
+
+  max-width: 100%;
+
+  max-height: 92vh;
+  max-height: 92dvh;
+
+  margin: auto;
+  padding: 0;
+
+  overflow: hidden;
+
+  background: #1e1e1e;
+
+  color: #ffffff;
+
+  color-scheme: dark;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.65);
+
+  font-family:
+    "Plus Jakarta Sans",
+    system-ui,
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+dialog.tm-contact[open] {
+  display: flex;
+  flex-direction: column;
+
+  animation:
+    tm-contact-enter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+dialog.tm-contact::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+
+  backdrop-filter: blur(5px);
+
+  -webkit-backdrop-filter: blur(5px);
+}
+
+@keyframes tm-contact-enter {
+
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
+
+
+/* ==========================================================
+   FORM INPUTS
+========================================================== */
+
+.tm-contact input,
+.tm-contact select,
+.tm-contact textarea {
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 11px 13px;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  outline: none;
+
+  box-shadow: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.tm-contact input::placeholder,
+.tm-contact textarea::placeholder {
+
+  color: rgba(255, 255, 255, 0.4);
+
+  font-weight: 400;
+}
+
+.tm-contact input:hover,
+.tm-contact select:hover,
+.tm-contact textarea:hover {
+
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.tm-contact input:focus,
+.tm-contact select:focus,
+.tm-contact textarea:focus {
+
+  border-color: #fbaf01;
+
+  outline: none;
+
+  box-shadow:
+    0 0 0 3px rgba(251, 175, 1, 0.1);
+}
+
+.tm-contact label:focus-within>span {
+
+  color: #fbaf01;
+}
+
+
+/* ==========================================================
+   DROPDOWNS
+========================================================== */
+
+.tm-contact select {
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+
+  padding-right: 26px;
+}
+
+.tm-contact select option {
+
+  background-color: #1e1e1e;
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 500;
+}
+
+/* Matches the highlighted selection in your screenshot */
+
+.tm-contact select option:checked {
+
+  background-color: #1967ce;
+
+  color: #ffffff;
+}
+
+.tm-contact select:required:invalid {
+
+  color: rgba(255, 255, 255, 0.65);
+}
+
+
+/* ==========================================================
+   MESSAGE TEXTAREA
+========================================================== */
+
+.tm-contact textarea {
+
+  resize: none !important;
+
+  overflow-x: hidden;
+
+  overflow-y: auto;
+
+  line-height: 1.65;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   LIGHT YELLOW SCROLLBAR
+========================================================== */
+
+.tm-contact-scroll,
+.tm-contact textarea {
+
+  scrollbar-width: thin;
+
+  scrollbar-color: #ffda76 #292929;
+
+  overscroll-behavior: contain;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.tm-contact-scroll::-webkit-scrollbar,
+.tm-contact textarea::-webkit-scrollbar {
+
+  width: 5px;
+
+  height: 5px;
+}
+
+.tm-contact-scroll::-webkit-scrollbar-track,
+.tm-contact textarea::-webkit-scrollbar-track {
+
+  background: #292929;
+
+  border-radius: 20px;
+}
+
+.tm-contact-scroll::-webkit-scrollbar-thumb,
+.tm-contact textarea::-webkit-scrollbar-thumb {
+
+  background-color: #ffda76;
+
+  border-radius: 20px;
+}
+
+.tm-contact-scroll::-webkit-scrollbar-thumb:hover,
+.tm-contact textarea::-webkit-scrollbar-thumb:hover {
+
+  background-color: #fbaf01;
+}
+
+
+/* ==========================================================
+   BROWSER AUTOFILL
+========================================================== */
+
+.tm-contact input:-webkit-autofill,
+.tm-contact input:-webkit-autofill:hover,
+.tm-contact input:-webkit-autofill:focus {
+
+  -webkit-text-fill-color: #ffffff;
+
+  -webkit-box-shadow:
+    0 0 0 1000px #1e1e1e inset;
+
+  caret-color: #ffffff;
+}
+
+
+/* ==========================================================
+   MOBILE CONTACT MODAL
+========================================================== */
+
+@media (max-width: 767px) {
+
+  dialog.tm-contact {
+
+    width: calc(100% - 20px);
+
+    max-height: 92vh;
+    max-height: 92dvh;
+    margin: auto;
+    border-radius: 16px;
+  }
+
+  .tm-contact input,
+  .tm-contact select,
+  .tm-contact textarea {
+    min-height: 42px;
+    padding: 10px 11px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  .tm-contact select {
+
+    padding-right: 22px;
+  }
+
+  .tm-contact form {
+
+    padding-bottom:
+      calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .tm-contact textarea {
+
+    height: 96px;
+
+    min-height: 96px;
+
+    max-height: 96px;
+  }
+
+  .tm-contact-scroll::-webkit-scrollbar,
+  .tm-contact textarea::-webkit-scrollbar {
+
+    width: 4px;
+  }
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE DEVICES
+========================================================== */
+
+@media (max-width: 360px) {
+
+  dialog.tm-contact {
+
+    width: calc(100% - 12px);
+
+    max-height: 94dvh;
+
+    border-radius: 12px;
+  }
+
+  .tm-contact form {
+
+    padding-left: 12px;
+
+    padding-right: 12px;
+  }
+
+  .tm-contact label>span {
+
+    font-size: 9px;
+  }
+
+}
+
+
+/* ==========================================================
+   ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  dialog.tm-contact[open] {
+    animation: none;
+  }
+
+  .tm-contact * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
+
+
+/* FULL WIDTH SERVICES MARQUEE */
+
+.tm-full-marquee {
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+}
+
+.tm-full-marquee .marquee {
+  width: 100%;
+  max-width: none;
+
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+
+
+/* WHY CHOOSE TRIMARGA — CONSISTENT DIVIDERS */
+
+.why-choose-grid {
+  gap: 0;
+  border-top: 1px solid #45433f;
+  border-left: 1px solid #45433f;
+}
+
+.why-choose-grid>.why-choose-card {
+  min-width: 0;
+  border-right: 1px solid #45433f;
+  border-bottom: 1px solid #45433f;
+}
+
+
+
+/* HERO FLOATING CARD */
+
+@keyframes heroCardFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.hero-floating-card {
+  animation: heroCardFloat 2.5s ease-in-out infinite;
+}
+
+/* Smaller movement on mobile */
+@media (max-width: 767px) {
+  .hero-floating-card {
+    animation-name: heroCardFloatMobile;
+  }
+
+  @keyframes heroCardFloatMobile {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-floating-card {
+    animation: none;
+  }
+}
+
+
+
+/* ==========================================================
+   TRIMARGA — LIQUID WAVE SERVICE CARDS
+========================================================== */
+
+.tm-liquid-card {
+
+  --wave-color: #fbaf01;
+
+  --wave-ease: cubic-bezier(0.65, 0, 0.25, 1);
+
+  --wave-duration: 750ms;
+
+  position: relative;
+
+  isolation: isolate;
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.45s ease,
+    box-shadow 0.5s ease;
+
+}
+
+
+/* ==========================================================
+   BACKGROUND WAVE CONTAINER
+========================================================== */
+
+.tm-liquid-background {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  border-radius: inherit;
+
+}
+
+
+/* ==========================================================
+   COMMON SVG WAVE PROPERTIES
+========================================================== */
+
+.tm-liquid-wave {
+
+  position: absolute;
+
+  top: -1px;
+
+  right: -1px;
+
+  display: block;
+
+  width: calc(100% + 2px);
+
+  height: calc(100% + 2px);
+
+  max-width: none;
+
+  color: var(--wave-color);
+
+  transform-origin: 100% 0%;
+
+  pointer-events: none;
+
+  will-change: transform;
+
+  backface-visibility: hidden;
+
+}
+
+
+/* ==========================================================
+   SECONDARY WAVE — OUTER LAYER
+========================================================== */
+
+.tm-liquid-wave-back {
+
+  z-index: 1;
+
+  opacity: 0.48;
+
+  transform: scale(0.34, 0.32);
+
+  transition:
+    transform 800ms var(--wave-ease);
+
+}
+
+
+/* ==========================================================
+   PRIMARY WAVE — INNER LAYER
+========================================================== */
+
+.tm-liquid-wave-front {
+
+  z-index: 2;
+
+  opacity: 1;
+
+  transform: scale(0.29, 0.27);
+
+  transition:
+    transform var(--wave-duration) var(--wave-ease);
+
+  transition-delay: 0ms;
+
+}
+
+
+/* ==========================================================
+   CONTENT TRANSITIONS
+========================================================== */
+
+.tm-liquid-title,
+.tm-liquid-description,
+.tm-liquid-text,
+.tm-liquid-icon,
+.tm-liquid-number,
+.tm-liquid-cta {
+
+  transition:
+    color 0.35s ease 0.15s,
+    border-color 0.35s ease 0.15s;
+
+}
+
+.tm-liquid-list,
+.tm-liquid-service {
+
+  transition:
+    border-color 0.4s ease 0.15s;
+
+}
+
+.tm-liquid-icon,
+.tm-liquid-cta {
+
+  color: var(--wave-color);
+
+}
+
+
+/* ==========================================================
+   DESKTOP HOVER ANIMATION
+========================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .tm-liquid-card:hover {
+
+    border-color: var(--wave-color);
+
+    box-shadow:
+      0 12px 36px rgba(0, 0, 0, 0.22);
+
+  }
+
+
+  /* OUTER WAVE EXPANDS FIRST */
+
+  .tm-liquid-card:hover .tm-liquid-wave-back {
+
+    transform: scale(2.2, 2.2);
+
+    transition-delay: 0ms;
+
+  }
+
+
+  /* PRIMARY WAVE FOLLOWS */
+
+  .tm-liquid-card:hover .tm-liquid-wave-front {
+
+    transform: scale(2.2, 2.2);
+
+    transition-delay: 65ms;
+
+  }
+
+
+  /* TITLE */
+
+  .tm-liquid-card:hover .tm-liquid-title {
+
+    color: #0a0907;
+
+    transition-delay: 0.25s;
+
+  }
+
+
+  /* DESCRIPTION */
+
+  .tm-liquid-card:hover .tm-liquid-description {
+
+    color: rgba(10, 9, 7, 0.85);
+
+    transition-delay: 0.28s;
+
+  }
+
+
+  /* SERVICE TEXT */
+
+  .tm-liquid-card:hover .tm-liquid-text {
+
+    color: #110f0c;
+
+    transition-delay: 0.32s;
+
+  }
+
+
+  /* SERVICE ICONS */
+
+  .tm-liquid-card:hover .tm-liquid-icon {
+
+    color: #110f0c;
+
+    transition-delay: 0.32s;
+
+  }
+
+
+  /* DIVIDER LINES */
+
+  .tm-liquid-card:hover .tm-liquid-list {
+
+    border-color: rgba(10, 9, 7, 0.22);
+
+  }
+
+  .tm-liquid-card:hover .tm-liquid-service {
+
+    border-color: rgba(10, 9, 7, 0.18);
+
+  }
+
+
+  /* TOP RIGHT NUMBER */
+
+  .tm-liquid-card:hover .tm-liquid-number {
+
+    color: #0a0907;
+
+    border-color: rgba(10, 9, 7, 0.45);
+
+  }
+
+
+  /* EXPLORE SERVICES */
+
+  .tm-liquid-card:hover .tm-liquid-cta {
+
+    color: #0a0907;
+
+    transition-delay: 0.38s;
+
+  }
+
+}
+
+
+/* ==========================================================
+   KEYBOARD ACCESSIBILITY
+========================================================== */
+
+.tm-liquid-card:focus-within .tm-liquid-wave-back {
+
+  transform: scale(2.2, 2.2);
+
+}
+
+.tm-liquid-card:focus-within .tm-liquid-wave-front {
+
+  transform: scale(2.2, 2.2);
+
+  transition-delay: 65ms;
+
+}
+
+.tm-liquid-card:focus-within .tm-liquid-title,
+.tm-liquid-card:focus-within .tm-liquid-description,
+.tm-liquid-card:focus-within .tm-liquid-text,
+.tm-liquid-card:focus-within .tm-liquid-icon,
+.tm-liquid-card:focus-within .tm-liquid-cta {
+
+  color: #0a0907;
+
+}
+
+.tm-liquid-card:focus-within .tm-liquid-list,
+.tm-liquid-card:focus-within .tm-liquid-service {
+
+  border-color: rgba(10, 9, 7, 0.2);
+
+}
+
+.tm-liquid-cta:focus-visible {
+
+  outline: 2px solid #0a0907;
+
+  outline-offset: 4px;
+
+}
+
+
+/* ==========================================================
+   MOBILE RESPONSIVE
+========================================================== */
+
+@media (max-width: 639px) {
+
+  .tm-liquid-wave-back {
+
+    transform: scale(0.32, 0.29);
+
+  }
+
+  .tm-liquid-wave-front {
+
+    transform: scale(0.27, 0.24);
+
+  }
+
+  .tm-liquid-card {
+
+    --wave-duration: 600ms;
+
+  }
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE DEVICES
+========================================================== */
+
+@media (max-width: 360px) {
+
+  .tm-liquid-wave-back {
+
+    transform: scale(0.35, 0.28);
+
+  }
+
+  .tm-liquid-wave-front {
+
+    transform: scale(0.30, 0.24);
+
+  }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tm-liquid-wave,
+  .tm-liquid-card,
+  .tm-liquid-title,
+  .tm-liquid-description,
+  .tm-liquid-text,
+  .tm-liquid-icon,
+  .tm-liquid-number,
+  .tm-liquid-cta,
+  .tm-liquid-list,
+  .tm-liquid-service {
+    transition: none !important;
+    animation: none !important;
+
+  }
+
+}
+
+
+
+
+
+/* =========================================
+   DIRECTIONAL SCROLL CARDS
+========================================= */
+
+.scroll-card-grid {
+  overflow-x: clip;
+}
+
+.scroll-card {
+  min-width: 0;
+  opacity: 0;
+}
+
+/* First card - LEFT */
+
+.scroll-card-left.scroll-card-visible {
+  animation-name: card-enter-left;
+}
+
+/* Second card - BOTTOM */
+
+.scroll-card-bottom.scroll-card-visible {
+  animation-name: card-enter-bottom;
+}
+
+/* Third card - RIGHT */
+
+.scroll-card-right.scroll-card-visible {
+  animation-name: card-enter-right;
+}
+
+/* Common animation settings */
+
+.scroll-card-visible {
+  opacity: 1;
+  animation-duration: var(--card-duration, 1000ms);
+  animation-delay: var(--card-delay, 0ms);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+}
+
+/* LEFT TO ORIGINAL POSITION */
+
+@keyframes card-enter-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-150px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* BOTTOM TO ORIGINAL POSITION */
+
+@keyframes card-enter-bottom {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 120px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* RIGHT TO ORIGINAL POSITION */
+
+@keyframes card-enter-right {
+  from {
+    opacity: 0;
+    transform: translate3d(150px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 767px) {
+  .scroll-card-left.scroll-card-visible {
+    animation-name: mobile-card-left;
+  }
+
+  .scroll-card-right.scroll-card-visible {
+    animation-name: mobile-card-right;
+  }
+
+  .scroll-card-bottom.scroll-card-visible {
+    animation-name: mobile-card-bottom;
+  }
+
+  @keyframes mobile-card-left {
+    from {
+      opacity: 0;
+      transform: translateX(-60px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes mobile-card-right {
+    from {
+      opacity: 0;
+      transform: translateX(60px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes mobile-card-bottom {
+    from {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-card {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+
+
+/* =========================================
+   FIXED CURSOR SIZE ACROSS ENTIRE WEBSITE
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .creative-cursor-ring,
+  .creative-cursor-ring.is-interactive,
+  .creative-cursor-ring.is-labelled {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--acc-rgb), 0.8);
+    background: transparent;
+  }
+
+  /* Keep the centre dot visible */
+  .creative-cursor-dot.is-visible {
+    width: 6px;
+    height: 6px;
+    opacity: 1;
+    background: var(--acc);
+  }
+
+  /* Disable cursor labels */
+  .creative-cursor-ring .cursor-label {
+    display: none;
+  }
+
+}
+
+/* Trimarga portfolio and preview dialog */
+.tw-work,
+.tw-dialog {
+  background: #0b0b0c;
+  color: #faf8f4;
+  font-family: Inter, Arial, sans-serif;
+  --gold: #ffb51c
+}
+
+.tw-work *,
+.tw-dialog * {
+  box-sizing: border-box
+}
+
+.tw-shell {
+  width: min(92%, 1296px);
+  margin: auto
+}
+
+.tw-intro,
+.tw-contact,
+.tw-details,
+.tw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px
+}
+
+.tw-intro {
+  padding: clamp(32px, 4vw, 60px) 0 32px;
+  align-items: end;
+  flex-wrap: wrap
+}
+
+.tw-label,
+.tw-details p {
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase
+}
+
+.tw-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold)
+}
+
+.tw-label span {
+  width: 18px;
+  height: 18px;
+  background: repeating-conic-gradient(currentColor 0deg 10deg, transparent 10deg 22.5deg);
+  border-radius: 50%
+}
+
+.tw-intro h1,
+.tw-contact h2 {
+  font: 600 clamp(44px, 5.6vw, 82px)/1.08 Inter, Arial, sans-serif;
+  letter-spacing: -.065em;
+  margin: 12px 0;
+  color: inherit
+}
+
+.tw-work em {
+  font: italic 1.08em/1 Georgia, 'Times New Roman', serif;
+  color: var(--gold);
+  letter-spacing: -.055em
+}
+
+.tw-intro p {
+  font-size: 15px;
+  color: #b6b5b4;
+  line-height: 1.55;
+  margin: 0
+}
+
+.tw-switch,
+.tw-live,
+.tw-contact a,
+.tw-switch button,
+.tw-top button,
+.tw-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px
+}
+
+.tw-switch {
+  border: 1px solid #333336;
+  background: #151516;
+  border-radius: 99px;
+  padding: 4px;
+  gap: 2px
+}
+
+.tw-switch button,
+.tw-top button {
+  border: 0;
+  background: none;
+  color: #bfbfc1;
+  border-radius: 99px;
+  font: 500 13px Inter, Arial, sans-serif;
+  padding: 10px 15px;
+  cursor: pointer
+}
+
+.tw-switch [aria-pressed=true],
+.tw-contact a {
+  background: var(--gold);
+  color: #120e07
+}
+
+.tw-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px
+}
+
+.tw-card {
+  min-width: 0;
+  border-radius: 20px;
+  background: #161617;
+  border: 1px solid #303032;
+  padding: 8px;
+  transition: border-color .3s
+}
+
+.tw-card:hover {
+  border-color: #69645a
+}
+
+.tw-art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.78;
+  border-radius: 13px;
+  cursor: zoom-in;
+  border: 0;
+  padding: 0;
+  background: linear-gradient(134deg, #fff8, transparent 45%, #0003), var(--tone)
+}
+
+.tw-art:before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: linear-gradient(125deg, transparent 20%, #fff4 20.2%, transparent 37%, #fff3 37.2%, transparent 52%, #0001 52.2%, transparent 72%);
+  z-index: -1
+}
+
+.tw-frame {
+  display: block;
+  width: 86%;
+  background: #fff;
+  color: #222;
+  overflow: hidden;
+  border-radius: 7px;
+  box-shadow: 0 22px 32px -14px #0008, 0 2px 6px #0002;
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1)
+}
+
+.tw-chrome {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #f7f7f8;
+  height: clamp(12px, 1.2vw, 18px);
+  padding-left: 9px
+}
+
+.tw-chrome i {
+  width: 4px;
+  height: 4px;
+  background: #b7b7b9;
+  border-radius: 50%
+}
+
+.tw-frame img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2.06;
+  object-fit: cover;
+  object-position: top
+}
+
+.tw-expand {
+  background: #101011e8;
+  color: white;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  transition: background .25s
+}
+
+.tw-art:hover .tw-expand,
+.tw-art:focus-visible .tw-expand,
+.tw-live:hover {
+  background: var(--gold);
+  color: #111
+}
+
+.tw-details {
+  padding: 19px 15px 14px
+}
+
+.tw-details p {
+  color: var(--tone);
+  margin: 0 0 6px;
+  letter-spacing: .11em
+}
+
+.tw-details h2,
+.tw-top h2 {
+  font: 600 clamp(18px, 1.6vw, 24px)/1.2 Inter, Arial, sans-serif;
+  letter-spacing: -.035em;
+  margin: 0;
+  color: #fafafa
+}
+
+.tw-live,
+.tw-contact a {
+  flex: none;
+  border-radius: 99px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 17px;
+  transition: background .25s, color .25s
+}
+
+.tw-live {
+  border: 1px solid #ffffff38;
+  color: white
+}
+
+.tw-live svg {
+  color: var(--gold)
+}
+
+.tw-live:hover svg {
+  color: inherit
+}
+
+.tw-list {
+  grid-template-columns: 1fr;
+  gap: 12px
+}
+
+.tw-list .tw-card {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  align-items: center
+}
+
+.tw-contact {
+  padding: 44px 0 56px;
+  flex-wrap: wrap
+}
+
+.tw-contact h2 {
+  font-size: clamp(34px, 4vw, 58px)
+}
+
+.tw-contact a {
+  padding: 16px 24px
+}
+
+.tw-contact a:hover {
+  background: #fff
+}
+
+.tw-shade,
+.tw-dialog {
+  position: fixed;
+  z-index: 9999
+}
+
+.tw-shade {
+  inset: 0;
+  background: #000c;
+  backdrop-filter: blur(8px)
+}
+
+.tw-dialog {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(94vw, 1250px);
+  max-height: 92dvh;
+  overflow: auto;
+  border: 1px solid #444;
+  border-radius: 18px
+}
+
+.tw-dialog img {
+  display: block;
+  width: 100%;
+  height: auto
+}
+
+.tw-top {
+  padding: 14px 20px;
+  font-size: 14px;
+  flex-wrap: wrap
+}
+
+.tw-top button {
+  padding: 10px;
+  background: #272729
+}
+
+.tw-work :focus-visible,
+.tw-dialog :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px
+}
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .tw-art:hover .tw-frame {
+    transform: translateY(-3px) scale(1.04)
+  }
+}
+
+@media(max-width:800px) {
+  .tw-projects {
+    grid-template-columns: 1fr;
+    gap: 18px
+  }
+
+  .tw-intro {
+    padding: 30px 0 22px
+  }
+
+  .tw-details {
+    padding: 15px 8px 10px;
+    gap: 8px
+  }
+
+  .tw-details p {
+    font-size: 9px
+  }
+
+  .tw-live {
+    padding: 10px;
+    font-size: 12px;
+    gap: 4px
+  }
+
+  .tw-list .tw-card {
+    grid-template-columns: 31% 1fr
+  }
+
+  .tw-list .tw-details {
+    padding: 6px 10px;
+    flex-wrap: wrap
+  }
+
+  .tw-list .tw-art {
+    aspect-ratio: 1
+  }
+
+  .tw-list .tw-expand {
+    width: 24px;
+    height: 24px;
+    right: 4px;
+    bottom: 4px
+  }
+
+  .tw-list .tw-live {
+    padding: 4px 0;
+    border: 0;
+    color: var(--gold);
+    background: none
+  }
+
+  .tw-list h2 {
+    font-size: 16px
+  }
+
+  .tw-contact {
+    padding: 24px 0 40px
+  }
+}
+
+/* React Bits CardSwap — List view */
+
+.card-swap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-swap-sizer {
+  max-height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.card-swap-sizer>span {
+  display: block;
+  width: 100%;
+  max-width: var(--swap-stage-w);
+  aspect-ratio: var(--swap-ratio);
+}
+
+.card-swap-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--swap-stage-w);
+  height: var(--swap-stage-h);
+  perspective: 900px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.card-swap-slot {
+  position: absolute;
+  top: var(--swap-oy);
+  left: var(--swap-ox);
+  width: var(--swap-w);
+  height: var(--swap-h);
+  margin: calc(var(--swap-h) / -2) 0 0 calc(var(--swap-w) / -2);
+  border-radius: var(--swap-radius);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--swap-shadow);
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-swap:focus-visible .card-swap-slot[data-front] {
+  outline: 2px solid var(--swap-ink);
+  outline-offset: 3px;
+}
+
+.card-swap-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: var(--swap-shade);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tw-deck {
+  overflow: clip;
+  isolation: isolate;
+  padding: 12px 0 20px;
+  background: radial-gradient(ellipse at center, #211f1a55, transparent 70%);
+}
+
+.tw-deck .card-swap {
+  width: min(100%, var(--swap-stage-w));
+  height: auto;
+  margin: 0 auto;
+}
+
+.tw-deck .tw-card {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+  border-radius: inherit;
+  background: linear-gradient(#2a292e, #171619);
+  border-color: #ffffff25;
+}
+
+.tw-deck .tw-details {
+  padding: 8px 12px 14px;
+}
+
+.tw-deck .tw-details h2 {
+  font-size: 21px;
+}
+
+.tw-deck .tw-details p {
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.tw-deck .tw-art {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  cursor: inherit;
+}
+
+.tw-deck .tw-frame {
+  width: 96%;
+  pointer-events: none;
+}
+
+.tw-deck .tw-frame img {
+  -webkit-user-drag: none;
+}
+
+.tw-deck .tw-expand {
+  cursor: zoom-in;
+}
+
+.tw-deck .tw-live {
+  font-size: 16px;
+}
+
+.tw-deck-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #c9c7c4;
+}
+
+.tw-deck-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff38;
+  color: var(--gold);
+  background: #181818;
+  cursor: pointer;
+}
+
+.tw-deck-nav button:hover {
+  background: var(--gold);
+  color: #101010;
+}
+
+@media (max-width: 600px) {
+  .tw-deck .tw-details h2 {
+    font-size: 24px;
+  }
+
+  .tw-deck .tw-details p {
+    display: none;
+  }
+
+  .tw-deck .tw-live {
+    font-size: 19px;
+    padding: 15px 10px;
+  }
+
+  .tw-deck .tw-expand {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+
+.tw-projects .tw-details {
+  padding: 10px 15px 6px;
+  gap: 10px;
+}
+
+.tw-projects .tw-details p {
+  margin: 0 0 3px;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.tw-projects .tw-details h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.tw-projects .tw-details .tw-live {
+  padding: 8px 14px;
+  font-size: 12px;
+  gap: 6px;
+}
+
+
+
+
+/* ==========================================
+   PORTFOLIO CUSTOM OPEN CURSOR
+========================================== */
+
+.tw-open-cursor {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+
+  width: 60px;
+  height: 60px;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #fbaf01;
+  color: #0a0907;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+
+  pointer-events: none;
+  user-select: none;
+
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    left 0.08s linear,
+    top 0.08s linear;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Desktop Grid Cards Only */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .tw-projects .tw-art:not(:disabled),
+  .tw-projects .tw-art:not(:disabled) * {
+    cursor: none !important;
+  }
+
+  .tw-projects .tw-open-cursor {
+    display: flex;
+  }
+
+  .tw-projects .tw-art:hover .tw-open-cursor {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* Subtle image darkening */
+
+  .tw-projects .tw-frame img {
+    transition:
+      filter 0.35s ease,
+      transform 0.5s ease;
+  }
+
+  .tw-projects .tw-art:hover .tw-frame img {
+    filter: brightness(0.8);
+  }
+
+  /* Hide expand icon while hovering */
+
+  .tw-projects .tw-art:hover .tw-expand {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  /* Golden card border */
+
+  .tw-projects .tw-card:hover {
+    border-color: rgba(251, 175, 1, 0.65);
+  }
+
+  /* Golden project title */
+
+  .tw-projects .tw-details h2 {
+    transition: color 0.3s ease;
+  }
+
+  .tw-projects .tw-card:hover .tw-details h2 {
+    color: #fbaf01;
+  }
+}
+
+/* Preserve CardSwap drag behaviour */
+
+.tw-deck .tw-open-cursor {
+  display: none !important;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-open-cursor {
+    transition: none;
   }
 }
