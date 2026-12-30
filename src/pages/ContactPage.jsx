@@ -71,7 +71,7 @@ const contacts = [
 	{
 		title: "Location",
 		subtitle: "Headquarters",
-		value: SITE_CONFIG.location,
+		value: "USA & INDIA",
 		href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
 			SITE_CONFIG.location,
 		)}`,
@@ -84,7 +84,7 @@ const contacts = [
 	{
 		title: "Website",
 		subtitle: "Visit our website",
-		value: "Triopath",
+		value: "Triopath Careers",
 		href: SITE_CONFIG.websiteUrl,
 		icon: Globe,
 		color: "#FBAF01",
@@ -125,12 +125,12 @@ function ContactCard({ contact }) {
 			className="
 				group relative isolate
 				flex h-full min-w-0
-				items-center gap-3
+				items-center gap-2
 				overflow-hidden
 				rounded-2xl
 				border border-[color:var(--contact-border)]
 				bg-[#110F0C]
-				p-4
+				px-1 py-2
 				transition-all duration-500
 				ease-[cubic-bezier(0.22,1,0.36,1)]
 				hover:border-[color:var(--contact-color)]
@@ -139,9 +139,7 @@ function ContactCard({ contact }) {
 				focus-visible:outline-2
 				focus-visible:outline-offset-4
 				focus-visible:outline-[color:var(--contact-color)]
-				sm:p-5
-				lg:p-4
-				xl:p-5
+				
 			"
 		>
 			{/* Subtle Background Glow */}
@@ -184,7 +182,7 @@ function ContactCard({ contact }) {
 				<Icon
 					aria-hidden="true"
 					strokeWidth={1.8}
-					className="h-[22px] w-[22px]"
+					className="h-[18px] w-[18px]"
 				/>
 			</span>
 
@@ -262,7 +260,7 @@ function WhatsAppBanner() {
 				from-[#059669]
 				via-[#078568]
 				to-[#0F766E]
-				px-4 py-5
+				px-4 py-3
 				text-white
 				shadow-[0_8px_30px_rgba(5,150,105,0.13)]
 				transition-all duration-500
@@ -394,15 +392,16 @@ function SocialMediaCard() {
 		<section
 			aria-labelledby="contact-social-heading"
 			className="
-				relative isolate
-				overflow-hidden
-				rounded-2xl
-				border border-white/10
-				bg-[#110F0C]
-				px-4 py-6
-				text-center
-				sm:px-6
-			"
+        relative isolate
+        overflow-hidden
+        rounded-2xl
+        border border-white/10
+        bg-[#110F0C]
+        px-4
+        pt-5 pb-5
+        text-center
+        sm:px-6
+    "
 		>
 			{/* Subtle Golden Glow */}
 
@@ -438,11 +437,11 @@ function SocialMediaCard() {
 
 			<div
 				className="
-					mt-6 grid
-					grid-cols-2
-					gap-x-3 gap-y-6
-					min-[420px]:grid-cols-4
-				"
+        mt-3 grid
+        grid-cols-2
+        gap-x-2 gap-y-4
+        min-[420px]:grid-cols-4
+    "
 			>
 				{socials.map(([name, url, Icon]) => (
 					<a
@@ -454,7 +453,7 @@ function SocialMediaCard() {
 						className="
 							group flex min-w-0
 							flex-col items-center
-							gap-2.5 text-center
+							gap-1.5 text-center
 							focus-visible:outline
 							focus-visible:outline-2
 							focus-visible:outline-offset-4
@@ -463,7 +462,7 @@ function SocialMediaCard() {
 					>
 						<span
 							className="
-								grid h-12 w-12
+								grid h-10 w-10
 								place-items-center
 								rounded-full
 								border border-[#FBAF01]/35
@@ -563,18 +562,18 @@ export default function ContactPage() {
 						className="
 							grid grid-cols-1
 							items-start
-							gap-8
-							sm:gap-10
+							gap-4
+							sm:gap-4
 							lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)]
-							lg:gap-10
-							xl:gap-12
+							lg:gap-8
+							xl:gap-6
 						"
 					>
 						{/* =========================================
 						    LEFT SIDE
 						========================================= */}
 
-						<div className="min-w-0 space-y-5">
+						<div className="min-w-0 space-y-3">
 							{/* Four Individual Contact Cards */}
 
 							<div
@@ -582,7 +581,7 @@ export default function ContactPage() {
 									grid grid-cols-1
 									gap-2
 									min-[540px]:grid-cols-2
-									sm:gap-4
+									
 								"
 							>
 								{contacts.map((contact) => (
